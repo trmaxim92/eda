@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Первый показ модального окна через delay, повторные — через repeatDelay.
+// Модальное окно показывается ровно два раза: через delay и через delay + repeatDelay.
 export default class extends Controller {
   static values = {
     delay: { type: Number, default: 6000 },
@@ -13,15 +13,14 @@ export default class extends Controller {
     }
     document.addEventListener("keydown", this.onKeydown)
 
-    this.initialTimer = window.setTimeout(() => {
-      this.open()
-      this.repeatTimer = window.setInterval(() => this.open(), this.repeatDelayValue)
-    }, this.delayValue)
+    this.timers = [
+      window.setTimeout(() => this.open(), this.delayValue),
+      window.setTimeout(() => this.open(), this.delayValue + this.repeatDelayValue)
+    ]
   }
 
   disconnect() {
-    window.clearTimeout(this.initialTimer)
-    window.clearInterval(this.repeatTimer)
+    this.timers?.forEach((timer) => window.clearTimeout(timer))
     document.removeEventListener("keydown", this.onKeydown)
   }
 
