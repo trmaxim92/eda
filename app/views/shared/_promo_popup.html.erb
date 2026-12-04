@@ -1,0 +1,22 @@
+<aside class="promo-popup"
+       data-controller="promo-popup"
+       data-promo-popup-delay-value="6000"
+       hidden>
+  <button type="button" class="promo-popup-close" aria-label="Закрыть" data-action="promo-popup#close">×</button>
+  <p class="promo-popup-title">Бонус новым курьерам — до 15 000 ₽</p>
+  <p class="promo-popup-text">Оставьте заявку — поможем с документами и первым слотом в Яндекс Про.</p>
+  <div class="promo-popup-actions">
+    <a class="btn btn-primary btn-sm"
+       href="<%= root_path %>#lead-form"
+       data-controller="analytics"
+       data-analytics-event-value="lead_cta_click"
+       data-action="click->analytics#track">Оставить заявку</a>
+    <% if registration_available? %>
+      <a class="btn btn-secondary btn-sm"
+         href="<%= go_register_path %>"
+         data-controller="analytics"
+         data-analytics-event-value="self_register_click"
+         data-action="click->analytics#track">Пройти регистрацию</a>
+    <% end %>
+  </div>
+</aside>

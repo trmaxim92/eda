@@ -98,5 +98,9 @@
         </div>
       </div>
     </footer>
+
+    <% unless controller_name == "leads" && action_name == "thank_you" %>
+      <%= render "shared/promo_popup" %>
+    <% end %>
   </body>
 </html>
