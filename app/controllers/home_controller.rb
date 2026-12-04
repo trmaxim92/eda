@@ -11,7 +11,7 @@ class HomeController < ApplicationController
     set_seo_meta(
       @page,
       title: @page&.seo_title.presence || "Работа курьером в Яндекс Еде",
-      description: @page&.seo_description.presence || "Подключение пеших, вело- и автокурьеров к Яндекс Еде. Выберите город, оставьте заявку или зарегистрируйтесь самостоятельно.",
+      description: @page&.seo_description.presence || "Подключение пеших, вело- и автокурьеров к Яндекс Еде. Бонус новым курьерам до 15 000 ₽. Выберите город, оставьте заявку или зарегистрируйтесь самостоятельно.",
       h1: @page&.h1.presence || "Работа курьером в Яндекс Еде"
     )
   end
