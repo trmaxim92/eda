@@ -1,22 +1,26 @@
-<aside class="promo-popup"
+<% if registration_available? %>
+  <div class="promo-modal"
        data-controller="promo-popup"
        data-promo-popup-delay-value="6000"
        hidden>
-  <button type="button" class="promo-popup-close" aria-label="Закрыть" data-action="promo-popup#close">×</button>
-  <p class="promo-popup-title">Бонус новым курьерам — до 15 000 ₽</p>
-  <p class="promo-popup-text">Оставьте заявку — поможем с документами и первым слотом в Яндекс Про.</p>
-  <div class="promo-popup-actions">
-    <a class="btn btn-primary btn-sm"
-       href="<%= root_path %>#lead-form"
-       data-controller="analytics"
-       data-analytics-event-value="lead_cta_click"
-       data-action="click->analytics#track">Оставить заявку</a>
-    <% if registration_available? %>
-      <a class="btn btn-secondary btn-sm"
+    <div class="promo-modal-overlay" data-action="click->promo-popup#close"></div>
+    <div class="promo-modal-card" role="dialog" aria-modal="true" aria-labelledby="promo-modal-title">
+      <button type="button" class="promo-modal-close" aria-label="Закрыть" data-action="promo-popup#close">×</button>
+      <p class="promo-modal-eyebrow">Яндекс Еда</p>
+      <h2 class="promo-modal-title" id="promo-modal-title">Подключение курьером</h2>
+      <p class="promo-modal-bonus">Бонус новым курьерам — до 15 000 ₽</p>
+      <p class="promo-modal-text">Пешие, вело- и автокурьеры. Поможем с заявкой, документами и первым слотом в Яндекс Про.</p>
+      <ul class="promo-modal-points">
+        <li>Гибкий график и слоты на выбор</li>
+        <li>Выплаты по условиям сервиса</li>
+        <li>Помощь с документами и первым выходом</li>
+      </ul>
+      <a class="btn btn-primary promo-modal-cta"
          href="<%= go_register_path %>"
          data-controller="analytics"
          data-analytics-event-value="self_register_click"
          data-action="click->analytics#track">Пройти регистрацию</a>
-    <% end %>
+      <p class="promo-modal-note">Регистрация проходит на стороне сервиса Яндекс Еда.</p>
+    </div>
   </div>
-</aside>
+<% end %>
