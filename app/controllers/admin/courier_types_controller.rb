@@ -44,7 +44,7 @@ module Admin
     private
 
     def set_courier_type
-      @courier_type = CourierType.find(params[:id])
+      @courier_type = CourierType.find_by(slug: params[:id]) || CourierType.find(params[:id])
     end
 
     def courier_type_params

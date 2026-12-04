@@ -77,7 +77,7 @@ module Admin
     private
 
     def set_city
-      @city = City.find(params[:id])
+      @city = City.find_by(slug: params[:id]) || City.find(params[:id])
     end
 
     def city_params

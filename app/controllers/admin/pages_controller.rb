@@ -44,7 +44,7 @@ module Admin
     private
 
     def set_page
-      @page = Page.find(params[:id])
+      @page = Page.find_by(slug: params[:id]) || Page.find(params[:id])
     end
 
     def page_params
